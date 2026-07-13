@@ -1,0 +1,55 @@
+# Rime Ice / 鼠须管：简体中文 + 直接英文
+# Caps Lock 只管大小写；单独按 Shift 切换中英文。
+
+patch:
+  # 只启用雾凇全拼，不保留繁体或其他输入方案。
+  schema_list:
+    - schema: rime_ice
+
+  # 横向每组显示 5 个候选，使用数字 1–5 直接选择。
+  "menu/page_size": 5
+  "menu/alternative_select_keys": "12345"
+  "menu/alternative_select_labels": ["1", "2", "3", "4", "5"]
+
+  # 不用 F4、Control+` 等方式切换方案或选项。
+  "switcher/hotkeys": []
+  "switcher/save_options":
+    - ascii_punct
+    - emoji
+    - full_shape
+    - search_single_char
+
+  # Caps Lock 保持 macOS 的普通大小写锁定行为。
+  # 单独轻按左右 Shift 在 Rime 内部切换中文/英文；
+  # Shift 与其他按键组合时仍作为普通修饰键。
+  "ascii_composer/good_old_caps_lock": true
+  "ascii_composer/switch_key":
+    Caps_Lock: noop
+    Shift_L: commit_text
+    Shift_R: commit_text
+    Control_L: noop
+    Control_R: noop
+
+  # 禁止自动捕获邮箱、网址及下划线英文为预编辑文本。
+  # 英文请轻按 Shift 进入直接英文模式。
+  "recognizer/patterns/email": "^$"
+  "recognizer/patterns/url": "^$"
+  "recognizer/patterns/underscore": "^$"
+
+  # 横向候选的分组翻页：↑ / - 上一组，↓ / = 下一组。
+  "key_binder/bindings":
+    - {when: paging, accept: minus, send: Page_Up}
+    - {when: has_menu, accept: equal, send: Page_Down}
+    - {when: paging, accept: Up, send: Page_Up}
+    - {when: has_menu, accept: Down, send: Page_Down}
+
+  "selector/bindings":
+    Up: previous_page
+    Down: next_page
+    Prior: previous_page
+    Next: next_page
+
+  # 保留输入串内普通左右移动，不重映射 Shift+方向键。
+  "navigator/bindings":
+    Left: left_by_char_no_loop
+    Right: right_by_char_no_loop

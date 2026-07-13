@@ -1,0 +1,87 @@
+# 鼠须管候选窗口：横向 5 个数字候选。
+# 冷白、深灰与清透蓝主题，并随 macOS 深色外观自动切换。
+
+patch:
+  # 横向候选；隐藏左侧上下翻页箭头，但不改变翻页快捷键。
+  "style/candidate_list_layout": linear
+  "style/text_orientation": horizontal
+  "style/show_paging": false
+  "style/candidate_format": "[label] [candidate] [comment] "
+
+  "style/color_scheme": rime_modern_light
+  "style/color_scheme_dark": rime_modern_dark
+
+  # 略微放大字体和窗口留白，避免候选挤在一起。
+  "style/font_face": ""
+  "style/font_point": 18
+  "style/label_font_face": "Helvetica Neue"
+  "style/label_font_point": 13
+  "style/comment_font_face": ""
+  "style/comment_font_point": 14
+  "style/corner_radius": 12
+  "style/hilited_corner_radius": 8
+  "style/border_height": 7
+  "style/border_width": 8
+  "style/surrounding_extra_expansion": 1
+  "style/shadow_size": 3
+  "style/line_spacing": 7
+  "style/spacing": 10
+  "style/inline_preedit": true
+  "style/inline_candidate": false
+  "style/translucency": false
+  "style/mutual_exclusive": true
+
+  # 鼠须管颜色使用 BGR 顺序。
+  "preset_color_schemes/rime_modern_light":
+    name: "清蓝／Clear Blue"
+    author: "Project Contributors"
+    color_space: srgb
+    candidate_list_layout: linear
+    text_orientation: horizontal
+    back_color: 0xFCF9F7
+    border_color: 0xF0E5DC
+    text_color: 0x695547
+    # 空字体配置让彩色 Emoji 使用系统原生字形。
+    candidate_text_color: 0xFFFFFF
+    label_color: 0x8B7464
+    comment_text_color: 0x98877B
+    hilited_back_color: 0xFFF0E7
+    hilited_text_color: 0xA05715
+    hilited_candidate_back_color: 0xFFF0E7
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_candidate_label_color: 0xEB6325
+    hilited_comment_text_color: 0x7F6752
+    corner_radius: 12
+    hilited_corner_radius: 8
+    border_height: 7
+    border_width: 8
+    surrounding_extra_expansion: 1
+    shadow_size: 3
+    alpha: 1
+
+  "preset_color_schemes/rime_modern_dark":
+    name: "蓝夜／Clear Blue Dark"
+    author: "Project Contributors"
+    color_space: srgb
+    candidate_list_layout: linear
+    text_orientation: horizontal
+    back_color: 0x251C17
+    border_color: 0x42342B
+    text_color: 0xB8A493
+    # 普通和高亮候选固定为纯白；Emoji 保留系统原生颜色。
+    candidate_text_color: 0xFFFFFF
+    label_color: 0xB8A493
+    comment_text_color: 0xB8A493
+    hilited_back_color: 0x593A24
+    hilited_text_color: 0xFFF7F2
+    hilited_candidate_back_color: 0x593A24
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_candidate_label_color: 0xFFB880
+    hilited_comment_text_color: 0xEAD5C5
+    corner_radius: 12
+    hilited_corner_radius: 8
+    border_height: 7
+    border_width: 8
+    surrounding_extra_expansion: 1
+    shadow_size: 3
+    alpha: 1

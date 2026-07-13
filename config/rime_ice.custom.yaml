@@ -1,0 +1,57 @@
+# 雾凇全拼：固定简体，移除繁体转换和大写字母功能触发器。
+
+patch:
+  # 中文模式为默认状态；完全移除 traditionalization（简繁转换）开关。
+  switches:
+    - name: ascii_mode
+      states: [中, 英]
+      reset: 0
+    - name: ascii_punct
+      states: [中标, 英标]
+      reset: 0
+    - name: emoji
+      states: [无表情, 表情]
+      reset: 1
+    - name: full_shape
+      states: [半角, 全角]
+      reset: 0
+    - name: search_single_char
+      states: [正常, 单字]
+      abbrev: [词, 单]
+      reset: 0
+
+  # 移除上游额外的按键处理器，只保留标准输入流程。
+  "engine/processors":
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+
+  # 保留词库、英文候选、纠错和 Emoji，移除繁体转换滤镜。
+  "engine/filters":
+    - lua_filter@*corrector
+    - reverse_lookup_filter@radical_reverse_lookup
+    - lua_filter@*autocap_filter
+    - lua_filter@*v_filter
+    - lua_filter@*pin_cand_filter
+    - lua_filter@*long_word_filter
+    - lua_filter@*reduce_english_filter
+    - simplifier@emoji
+    - lua_filter@*search@radical_pinyin
+    - uniquifier
+
+  # 大写字母不作为拼音/英文候选编码：Caps Lock 后立即直接上屏。
+  "speller/alphabet": "zyxwvutsrqponmlkjihgfedcba`"
+  "speller/initials": "zyxwvutsrqponmlkjihgfedcba"
+
+  # 禁用以大写字母触发的反查、Unicode、金额、计算器和农历功能，
+  # 防止它们产生带下划线的预编辑状态。
+  "recognizer/patterns/radical_lookup": "^$"
+  "recognizer/patterns/unicode": "^$"
+  "recognizer/patterns/number": "^$"
+  "recognizer/patterns/calculator": "^$"
+  "recognizer/patterns/gregorian_to_lunar": "^$"
